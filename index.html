@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Security Portfolio</title>
+  <meta name="description" content="Premium cyberpunk security portfolio with bold visuals and smooth interactions." />
+  <meta name="theme-color" content="#ff2cc3" />
+  <meta property="og:title" content="Cyber Security Portfolio" />
+  <meta property="og:description" content="High-end cybersecurity profile showcasing projects, skills, and experience." />
+  <meta property="og:type" content="website" />
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap");
+    :root {
+      --bg: #010101;
+      --bg-2: #070709;
+      --panel: rgba(255, 255, 255, 0.02);
+      --panel-strong: rgba(255, 255, 255, 0.08);
+      --text: #f8fbff;
+      --muted: #9aa5c0;
+      --accent: #f6c65c;   /* gold primary */
+      --accent-2: #8fd3ff; /* cool secondary */
+      --success: #5af09c;
+      --warn: #f6c344;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-soft: 0 18px 70px rgba(0, 0, 0, 0.58);
+      --shadow-strong: 0 30px 130px rgba(0, 0, 0, 0.75);
+      --grid: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.04) 1px, transparent 0);
+      --card-border: linear-gradient(135deg, rgba(57, 216, 255, 0.5), rgba(127, 90, 240, 0.32));
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    *::selection { background: rgba(255, 44, 195, 0.25); color: var(--text); }
+    body {
+      margin: 0;
+      font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 16% 18%, rgba(246, 198, 92, 0.12), transparent 25%),
+        radial-gradient(circle at 80% 14%, rgba(143, 211, 255, 0.12), transparent 25%),
+        radial-gradient(circle at 42% 78%, rgba(246, 198, 92, 0.08), transparent 24%),
+        linear-gradient(160deg, rgba(255, 255, 255, 0.012), rgba(255, 255, 255, 0.02)),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .noise-overlay {
+      position: fixed; inset: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.15'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+      z-index: 1;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(5, 6, 10, 0.7);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .brand-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: radial-gradient(circle, var(--accent), rgba(255, 44, 195, 0.2));
+      box-shadow: 0 0 16px rgba(255, 44, 195, 0.9);
+    }
+    .nav-links {
+      display: flex; gap: 18px; align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      transition: color 0.2s, background 0.2s, transform 0.2s;
+      color: var(--muted);
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--text); background: rgba(255, 44, 195, 0.12); transform: translateY(-1px); border: 1px solid rgba(255, 44, 195, 0.35); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(120deg, rgba(255, 44, 195, 0.26), rgba(124, 245, 255, 0.14));
+      color: var(--text); font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      box-shadow: 0 12px 36px rgba(255, 44, 195, 0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px) scale(1.01); border-color: rgba(255, 44, 195, 0.75); box-shadow: 0 22px 60px rgba(255, 44, 195, 0.3); }
+    .btn-secondary {
+      background: linear-gradient(120deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+      border-color: rgba(255, 255, 255, 0.12);
+      color: var(--text);
+    }
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 100px 20px 60px;
+      position: relative;
+      z-index: 2;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255, 255, 255, 0.02);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.32);
+    }
+    .section-header {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(57, 216, 255, 0.08);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 12px;
+    }
+    h1, h2, h3, h4, h5, h6 { margin: 0; color: var(--text); }
+    h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.05; }
+    h2 { font-size: clamp(28px, 4vw, 42px); }
+    p { margin: 0; color: var(--muted); line-height: 1.7; }
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      align-items: center;
+      gap: 32px;
+      padding-top: 60px;
+    }
+    .hero-card {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -20% -40%;
+      background: radial-gradient(circle at 20% 20%, rgba(246, 198, 92, 0.16), transparent 35%),
+                  radial-gradient(circle at 70% 20%, rgba(143, 211, 255, 0.12), transparent 30%);
+      filter: blur(60px);
+      z-index: 0;
+    }
+    .hero-card > * { position: relative; z-index: 1; }
+    .tagline { font-size: 16px; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; display: inline-flex; gap: 8px; align-items: center; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+    .chip-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+    .chip {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .profile {
+      justify-self: center;
+      background: radial-gradient(circle at 35% 30%, rgba(246, 198, 92, 0.16), transparent 50%),
+                  radial-gradient(circle at 70% 70%, rgba(143, 211, 255, 0.12), transparent 55%),
+                  rgba(255, 255, 255, 0.02);
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 18px;
+      box-shadow:
+        0 0 25px rgba(246, 198, 92, 0.28),
+        0 0 55px rgba(143, 211, 255, 0.18),
+        var(--shadow-strong);
+      max-width: 360px;
+      aspect-ratio: 1 / 1;
+      position: relative;
+      overflow: visible;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
+    .profile::before,
+    .profile::after {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      background: conic-gradient(from 120deg, rgba(246, 198, 92, 0.38), rgba(143, 211, 255, 0.24), rgba(246, 198, 92, 0.42));
+      filter: blur(18px);
+      opacity: 0.85;
+      z-index: 0;
+      animation: spin 12s linear infinite;
+    }
+    .profile::after {
+      inset: -28px;
+      opacity: 0.35;
+      filter: blur(32px);
+      animation: spin 18s linear infinite reverse;
+    }
+    .profile img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      background: var(--panel);
+      object-fit: cover;
+      position: relative;
+      z-index: 1;
+      box-shadow:
+        0 0 18px rgba(246, 198, 92, 0.32),
+        0 0 26px rgba(143, 211, 255, 0.2);
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px) scale(1.005);
+      border-color: rgba(246, 198, 92, 0.4);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.42);
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(130deg, rgba(246, 198, 92, 0.12), rgba(143, 211, 255, 0.08));
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .card:hover::before { opacity: 1; }
+    .card > * { position: relative; z-index: 1; }
+    .skill-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .badge {
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.02em;
+    }
+    .timeline {
+      position: relative;
+      padding-left: 22px;
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+      display: grid;
+      gap: 22px;
+    }
+    .timeline-item {
+      position: relative;
+      padding: 12px 14px;
+      background: var(--panel);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -10px; top: 16px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 14px rgba(246, 198, 92, 0.65);
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .project-card {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-6px) scale(1.005);
+      border-color: rgba(246, 198, 92, 0.5);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+    }
+    .project-meta {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      font-size: 13px; color: var(--muted);
+    }
+    .project-link {
+      align-self: flex-start;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text);
+      font-weight: 600;
+      display: inline-flex; gap: 8px; align-items: center;
+      transition: background 0.2s, transform 0.2s, border-color 0.2s;
+    }
+    .project-link:hover { background: rgba(246, 198, 92, 0.16); border-color: rgba(246, 198, 92, 0.7); transform: translateY(-2px); }
+    .featured {
+      border: 1px solid rgba(246, 198, 92, 0.5);
+      background: linear-gradient(130deg, rgba(246, 198, 92, 0.16), rgba(143, 211, 255, 0.1));
+    }
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .cert-card {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .cert-card:hover { transform: translateY(-5px); border-color: rgba(246, 198, 92, 0.4); box-shadow: 0 18px 60px rgba(0, 0, 0, 0.4); }
+    .cert-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(246, 198, 92, 0.14), rgba(143, 211, 255, 0.08));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .cert-card:hover::before { opacity: 1; }
+    .cert-card > * { position: relative; z-index: 1; }
+    .contact {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    form {
+      display: grid; gap: 12px;
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+    label { font-size: 14px; color: var(--muted); }
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text);
+      font-size: 15px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, textarea:focus { outline: none; border-color: rgba(255, 44, 195, 0.6); box-shadow: 0 0 0 3px rgba(255, 44, 195, 0.2); }
+    textarea { min-height: 120px; resize: vertical; }
+    footer {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.015);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .background-grid {
+      position: fixed;
+      inset: 0;
+      background-image: var(--grid);
+      background-size: 140px 140px;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .glow {
+      position: absolute;
+      width: 240px; height: 240px;
+      filter: blur(110px);
+      opacity: 0.42;
+      background: radial-gradient(circle, rgba(57, 216, 255, 0.32), transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .glow.alt { background: radial-gradient(circle, rgba(127, 90, 240, 0.32), transparent 60%); }
+    .cursor-dot {
+      position: fixed;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, #fff, rgba(255, 255, 255, 0));
+      mix-blend-mode: screen;
+      opacity: 0.65;
+      z-index: 30;
+    }
+    .cursor-trail {
+      position: fixed;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(246, 198, 92, 0.22), rgba(143, 211, 255, 0.1));
+      mix-blend-mode: screen;
+      filter: blur(14px);
+      opacity: 0.45;
+      z-index: 5;
+    }
+    .scroll-reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .scroll-reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .not-found {
+      margin-top: 40px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(130deg, rgba(255, 255, 255, 0.02), rgba(246, 198, 92, 0.12));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      gap: 8px;
+    }
+    @media (max-width: 720px) {
+      nav { flex-direction: column; align-items: flex-start; }
+      .nav-links { width: 100%; }
+      .section { padding: 80px 18px 50px; }
+      .hero { padding-top: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-grid"></div>
+  <div class="glow" style="top: 12%; left: 6%;"></div>
+  <div class="glow alt" style="top: 18%; right: 12%;"></div>
+  <div class="glow" style="bottom: 10%; left: 14%;"></div>
+  <div class="glow alt" style="bottom: 14%; right: 8%;"></div>
+  <div class="noise-overlay"></div>
+  <header>
+    <nav>
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Rawi</span>
+      </div>
+      <div class="nav-links">
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="section hero">
+      <div class="hero-card scroll-reveal">
+        <div class="tagline">Cybersecurity Specialist</div>
+        <h1>Rawi — Red | Blue | 0‑Day Focused</h1>
+        <p style="margin-top: 14px; font-size: 18px; color: #dce3ff;">
+          Hands-on in red/blue operations, 0‑day research, exploit development, pentesting, SOC monitoring, and incident response—bridging attackers and defenders with developer-ready outcomes.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#projects">View Projects</a>
+          <a class="btn btn-secondary" href="#contact">Contact Me</a>
+        </div>
+        <div class="chip-row">
+          <span class="chip">Red Team Ops</span>
+          <span class="chip">Blue Team / SOC</span>
+          <span class="chip">0‑Day Focus</span>
+          <span class="chip">Exploit Dev</span>
+          <span class="chip">Threat Hunting</span>
+          <span class="chip">IR & Monitoring</span>
+          <span class="chip">Pentesting</span>
+        </div>
+      </div>
+      <div class="profile scroll-reveal">
+        <img src="./xxx.png" alt="Profile image placeholder" loading="lazy" />
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="section-header scroll-reveal">
+        <div>
+          <div class="eyebrow">About Me</div>
+          <h2>Biography & Philosophy</h2>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card scroll-reveal">
+          <h3>Biography</h3>
+          <p style="margin-top: 10px;">Cybersecurity Specialist hands-on in Red & Blue Team operations, pentesting, SOC monitoring, and 0‑day research. Strong lab discipline across web, network, and cloud targets.</p>
+        </div>
+        <div class="card scroll-reveal">
+          <h3>Personality & Philosophy</h3>
+          <p style="margin-top: 10px;">Bridge attackers and defenders: offensive creativity plus defensive rigor. Deliver developer-focused reports, reproducible PoCs, and clear mitigation guidance teams can ship.</p>
+        </div>
+        <div class="card scroll-reveal">
+          <h3>Journey & Edge</h3>
+          <div class="timeline" style="margin-top: 14px;">
+            <div class="timeline-item">
+              <strong>0‑Day Focus</strong><br />
+              Research undisclosed bugs, build fuzzing pipelines, craft weaponized PoCs.
+            </div>
+            <div class="timeline-item">
+              <strong>Tooling</strong><br />
+              Rust/Python automation for recon, fuzzing, and exploit helpers across Linux stacks.
+            </div>
+            <div class="timeline-item">
+              <strong>Platform Proof</strong><br />
+              HackerOne, HackTheOne, TryHackMe, HackTheBox — focusing on high-impact vulns.
+            </div>
+          </div>
+        </div>
+        <div class="card scroll-reveal">
+          <h3>What Sets Rawi Apart</h3>
+          <div class="skill-badges" style="margin-top: 12px;">
+            <span class="badge">Red + Blue Ops</span>
+            <span class="badge">0‑Day & Exploit Dev</span>
+            <span class="badge">Rust/Python Tooling</span>
+            <span class="badge">Active Directory Offense</span>
+            <span class="badge">Forensics & IR</span>
+          </div>
+          <p style="margin-top: 12px;">0‑day research, custom tooling, AD attack experience, digital forensics, threat hunting, and reports that convert exploits into fixes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="section-header scroll-reveal">
+        <div>
+          <div class="eyebrow">Skills</div>
+          <h2>Core Cybersecurity Skills</h2>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card scroll-reveal">
+          <h3>0-Day Vulnerability Research</h3>
+          <p>True 0‑day research: discovery, analysis, exploit chains, mitigation bypass.</p>
+          <div class="skill-badges">
+            <span class="badge">Binary Audit</span>
+            <span class="badge">Exploit Dev</span>
+            <span class="badge">Mitigation Bypass</span>
+          </div>
+        </div>
+        <div class="card scroll-reveal">
+          <h3>Pentesting</h3>
+          <p>Offensive testing across web, network, cloud with high-impact findings.</p>
+          <div class="skill-badges">
+            <span class="badge">Web</span><span class="badge">Mobile</span><span class="badge">Cloud</span>
+          </div>
+        </div>
+        <div class="card scroll-reveal">
+          <h3>Red Team Operations</h3>
+          <p>Adversary simulation, lateral movement, privilege escalation, and stealth.</p>
+          <div class="skill-badges">
+            <span class="badge">C2</span><span class="badge">Evasion</span><span class="badge">PrivEsc</span>
+          </div>
+        </div>
+        <div class="card scroll-reveal">
+          <h3>Blue Team / SOC</h3>
+          <p>Threat hunting, detection engineering, incident response, and monitoring.</p>
+          <div class="skill-badges">
+            <span class="badge">SIEM</span><span class="badge">EDR</span><span class="badge">IR</span>
+          </div>
+        </div>
+        <div class="card scroll-reveal">
+          <h3>Reverse Engineering</h3>
+          <p>RE for exploit paths, malware analysis, and binary hardening insights.</p>
+          <div class="skill-badges">
+            <span class="badge">Ghidra</span><span class="badge">IDA</span><span class="badge">Binary Ninja</span>
+          </div>
+        </div>
+        <div class="card scroll-reveal">
+          <h3>Fuzzing</h3>
+          <p>Rust-based pipelines and custom harnesses for uncovering logic & memory bugs.</p>
+          <div class="skill-badges">
+            <span class="badge">AFL</span><span class="badge">LibFuzzer</span><span class="badge">Custom Harness</span>
+          </div>
+        </div>
+        <div class="card scroll-reveal">
+          <h3>Rust & Python</h3>
+          <p>Custom fuzzers, recon automation, exploit helpers, and secure tooling.</p>
+          <div class="skill-badges">
+            <span class="badge">Rust</span><span class="badge">Python</span><span class="badge">FastAPI</span>
+          </div>
+        </div>
+        <div class="card scroll-reveal">
+          <h3>Linux (Arch, BlackArch)</h3>
+          <p>Operate across BlackArch, Arch (GNOME/KDE/Hyprland), Kali, and hardened labs.</p>
+          <div class="skill-badges">
+            <span class="badge">Arch</span><span class="badge">BlackArch</span><span class="badge">Kernel Tuning</span>
+          </div>
+        </div>
+        <div class="card scroll-reveal">
+          <h3>Tools</h3>
+          <p>Burp (Pro-level), ZAP, Nuclei + custom templates, Recon‑ng, FFuF, Amass, Wireshark.</p>
+          <div class="skill-badges">
+            <span class="badge">Burp</span><span class="badge">Nuclei</span><span class="badge">ZAP</span><span class="badge">Metasploit</span>
+          </div>
+        </div>
+        <div class="card scroll-reveal">
+          <h3>Blue & Monitoring</h3>
+          <p>Security monitoring, threat intel, log analysis, alert triage, playbooks.</p>
+          <div class="skill-badges">
+            <span class="badge">SOC</span><span class="badge">Threat Intel</span><span class="badge">Detection</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="projects" class="section">
+      <div class="section-header scroll-reveal">
+        <div>
+          <div class="eyebrow">Projects</div>
+          <h2>Featured Work</h2>
+        </div>
+      </div>
+    
+      <!-- RV-RF Featured Project -->
+      <div class="project-card featured scroll-reveal">
+        <h3>RV‑RF Framework (Featured)</h3>
+        <p>
+          A high‑end 0‑day vulnerability research framework integrating Rust‑powered fuzzing, 
+          Python orchestration, automated crash analysis, exploitability scoring, and PoC 
+          generation. Built as a professional offensive security lab for real‑world 
+          vulnerability discovery.
+        </p>
+        <div class="project-meta">
+          <span>Rust</span><span>Python</span><span>Fuzzing</span><span>Crash Analysis</span><span>PoC Engine</span>
+        </div>
+      </div>
+    
+      <!-- Discord RAT Featured Project -->
+      <div class="project-card featured scroll-reveal" style="margin-top: 18px;">
+        <h3>Discord RAT – 0‑Detection EDR/AV Bypass (Featured)</h3>
+        <p>
+          A stealth‑focused Discord‑based RAT designed as a security research POC to test
+          modern EDR/AV evasion. Implements encrypted C2 communication, process masking,
+          runtime obfuscation, and memory‑only execution techniques inside a controlled
+          red‑team lab environment.
+        </p>
+        <div class="project-meta">
+          <span>Python</span><span>Stealth</span><span>EDR/AV Bypass</span><span>C2</span><span>Red Team Research</span>
+        </div>
+      </div>
+    
+      <div class="projects-grid" style="margin-top: 18px;">
+    
+        <div class="project-card scroll-reveal">
+          <h3>Red Team Engagement</h3>
+          <p>Adversary emulation, lateral movement, stealth persistence, and reporting.</p>
+          <div class="project-meta">
+            <span>Ops</span><span>C2</span><span>Evasion</span>
+          </div>
+        </div>
+    
+        <div class="project-card scroll-reveal">
+          <h3>Blue Team Hunt Pack</h3>
+          <p>Detection engineering, threat hunting queries, SOC‑ready playbooks.</p>
+          <div class="project-meta">
+            <span>SIEM</span><span>EDR</span><span>IR</span>
+          </div>
+        </div>
+    
+        <div class="project-card scroll-reveal">
+          <h3>Exploit & PoC Lab</h3>
+          <p>0‑day style analysis, exploit dev, reproducible PoCs with mitigations.</p>
+          <div class="project-meta">
+            <span>RE</span><span>Exploit</span><span>Bypass</span>
+          </div>
+        </div>
+    
+      </div>
+    </section>
+    
+
+    <section id="experience" class="section">
+      <div class="section-header scroll-reveal">
+        <div>
+          <div class="eyebrow">Experience</div>
+          <h2>Impact Timeline</h2>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item scroll-reveal">
+          <strong>Red Team Operations</strong><br />
+          Adversary simulation, lateral movement, privilege escalation, stealth reporting.
+        </div>
+        <div class="timeline-item scroll-reveal">
+          <strong>Blue Team / SOC</strong><br />
+          Threat hunting, detection engineering, incident response, SOC monitoring.
+        </div>
+        <div class="timeline-item scroll-reveal">
+          <strong>0‑Day & Exploit Research</strong><br />
+          Fuzzing pipelines, exploit dev, PoCs with mitigation bypass strategies.
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications" class="section">
+      <div class="section-header scroll-reveal">
+        <div>
+          <div class="eyebrow">Certifications</div>
+          <h2>Credentials & Badges</h2>
+        </div>
+      </div>
+    
+      <div class="cert-grid">
+    
+        <div class="cert-card scroll-reveal">
+          <h3>CAPT – Certified Associate Penetration Tester</h3>
+          <p>Penetration testing foundations with offensive depth.</p>
+        </div>
+    
+        <div class="cert-card scroll-reveal">
+          <h3>CRTA – Certified Red Team Analyst</h3>
+          <p>Adversary simulation, stealth ops, and red team tradecraft.</p>
+        </div>
+    
+        <div class="cert-card scroll-reveal">
+          <h3>CyberTalents Active Directory Pentest</h3>
+          <p>Certified Active Directory penetration tester.</p>
+        </div>
+    
+        <div class="cert-card scroll-reveal">
+          <h3>CyberTalents Digital Forensics Specialist</h3>
+          <p>Certified Digital Forensics Examiner Specialist.</p>
+        </div>
+    
+        <!-- Added Certifications -->
+    
+        <div class="cert-card scroll-reveal">
+          <h3>C|CT – Certified Cybersecurity Technician</h3>
+          <p>Comprehensive cybersecurity fundamentals validated by EC‑Council.</p>
+        </div>
+    
+        <div class="cert-card scroll-reveal">
+          <h3>CWSE – Certified Web Security Expert</h3>
+          <p>Hackviser certification specializing in deep web‑app security.</p>
+        </div>
+    
+        <div class="cert-card scroll-reveal">
+          <h3>ASCP – API Security Certified Professional</h3>
+          <p>Advanced API attack vectors, secure design, and exploitation analysis.</p>
+        </div>
+    
+      </div>
+    </section>
+    
+    <section id="contact" class="section">
+      <div class="section-header scroll-reveal">
+        <div>
+          <div class="eyebrow">Contact</div>
+          <h2>Reach Out</h2>
+        </div>
+      </div>
+      <div class="contact">
+        <form class="scroll-reveal">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" />
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Share your ideas or requests"></textarea>
+          </div>
+          <button type="submit" class="btn" style="width: fit-content;">Send Message</button>
+        </form>
+        <div class="card scroll-reveal">
+          <h3>Socials</h3>
+          <p style="margin-top: 8px;">Email, GitHub, LinkedIn placeholders.</p>
+          <div class="skill-badges" style="margin-top: 14px;">
+            <span class="badge">email@domain</span>
+            <span class="badge">github.com/username</span>
+            <span class="badge">linkedin.com/in/username</span>
+          </div>
+          <div class="not-found">
+            <strong>Custom 404 Style</strong>
+            <p>In case of broken links, show a hacker-themed glitch message.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Crafted for a bold cybersecurity presence. Replace placeholders with your details.
+  </footer>
+
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-trail" id="cursor-trail"></div>
+  <canvas id="bg-canvas" style="position: fixed; inset: 0; z-index: 0; pointer-events: none;"></canvas>
+
+  <script>
+    // Smooth cursor
+    const dot = document.getElementById("cursor-dot");
+    const trail = document.getElementById("cursor-trail");
+    let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+    let trailX = mouseX, trailY = mouseY;
+    document.addEventListener("pointermove", (e) => {
+      mouseX = e.clientX; mouseY = e.clientY;
+      dot.style.transform = `translate(${mouseX - 6}px, ${mouseY - 6}px)`;
+    });
+    const lerp = (a, b, n) => (1 - n) * a + n * b;
+    function animateTrail() {
+      trailX = lerp(trailX, mouseX, 0.12);
+      trailY = lerp(trailY, mouseY, 0.12);
+      trail.style.transform = `translate(${trailX - 16}px, ${trailY - 16}px)`;
+      requestAnimationFrame(animateTrail);
+    }
+    animateTrail();
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("is-visible");
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".scroll-reveal").forEach((el) => observer.observe(el));
+
+    // Background particles
+    const canvas = document.getElementById("bg-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      particles = new Array(80).fill(0).map(() => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 0.5,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: (Math.random() - 0.5) * 0.3,
+      }));
+    }
+    window.addEventListener("resize", resize);
+    resize();
+    function render() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(255,255,255,0.35)";
+      particles.forEach((p) => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      requestAnimationFrame(render);
+    }
+    render();
+
+    // Smooth nav active states
+    const navLinks = document.querySelectorAll(".nav-links a");
+    const sections = Array.from(navLinks).map((link) => document.querySelector(link.getAttribute("href")));
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const idx = sections.indexOf(entry.target);
+        if (entry.isIntersecting) {
+          navLinks.forEach((l) => l.classList.remove("active"));
+          if (navLinks[idx]) navLinks[idx].classList.add("active");
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach((sec) => sec && navObserver.observe(sec));
+  </script>
+</body>
+</html>
+
